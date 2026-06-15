@@ -1,0 +1,12 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "database",
+    srcs = ["db.go", "models.go"],
+    importpath = "complex_go_project/pkg/database",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/encryption",
+        "//pkg/mathutil",
+    ],
+)
