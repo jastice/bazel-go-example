@@ -1,26 +1,19 @@
 load("@rules_go//go:def.bzl", "go_binary", "go_library")
 
-# go_library(
-#     name = "api_gateway_lib",
-#     srcs = ["main.go"],
-#     importpath = "complex_go_project/cmd/api_gateway",
-#     visibility = ["//visibility:private"],
-#     deps = [
-#         "//pkg/database",
-#         "//pkg/encryption",
-#         "//pkg/mathutil",
-#     ],
-# )
-
-go_binary(
-    name = "api_gateway",
+go_library(
+    name = "api_gateway_lib",
     srcs = ["main.go"],
-    #     embed = [":api_gateway_lib"],
     importpath = "complex_go_project/cmd/api_gateway",
-    visibility = ["//visibility:public"],
+    visibility = ["//visibility:private"],
     deps = [
         "//pkg/database",
         "//pkg/encryption",
         "//pkg/mathutil",
     ],
+)
+
+go_binary(
+    name = "api_gateway",
+    embed = [":api_gateway_lib"],
+    visibility = ["//visibility:public"],
 )
