@@ -1,12 +1,18 @@
-load("@rules_go//go:def.bzl", "go_library")
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
 
 go_library(
     name = "database",
-    srcs = ["db.go", "models.go"],
+    srcs = [
+        "bar.go",
+        "db.go",
+        "foo.go",
+        "models.go",
+    ],
     importpath = "complex_go_project/pkg/database",
     visibility = ["//visibility:public"],
     deps = [
         "//pkg/encryption",
         "//pkg/mathutil",
+        "@com_github_ibm_sarama//:sarama",
     ],
 )
